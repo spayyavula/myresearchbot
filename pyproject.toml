@@ -98,6 +98,12 @@ llamacpp = [
 ollama = [
     "ollama>=0.1",
 ]
+desktop = [
+    "pywebview>=5.0",
+    "pystray>=0.2.13",
+    "Pillow>=10.0",
+    "pyinstaller>=6.0",
+]
 all = [
     "researchclaw[latex,local]",
 ]
@@ -112,6 +118,9 @@ dev = [
 
 [project.scripts]
 researchclaw = "researchclaw.cli.main:cli"
+
+[project.gui-scripts]
+researchclaw-desktop = "desktop.researchclaw_desktop:main"
 
 [project.urls]
 Homepage = "https://github.com/researchclaw/researchclaw"

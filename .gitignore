@@ -92,3 +92,10 @@ CLAUDE.md
 
 CoPaw
 openclaw
+
+# Desktop build artifacts (PyInstaller)
+desktop/build/
+desktop/dist/
+desktop/__pycache__/
+desktop/installer/ResearchClaw-Setup-*.exe
+*.spec.bak

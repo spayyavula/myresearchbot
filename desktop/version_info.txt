@@ -1,0 +1,37 @@
+# UTF-8
+#
+# Windows version info for ResearchClaw.exe
+# Used by PyInstaller to embed version metadata.
+
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(0, 1, 0, 0),
+    prodvers=(0, 1, 0, 0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo(
+      [
+        StringTable(
+          u'040904B0',
+          [
+            StringStruct(u'CompanyName', u'ResearchClaw Team'),
+            StringStruct(u'FileDescription', u'ResearchClaw - AI Research Assistant'),
+            StringStruct(u'FileVersion', u'0.1.0'),
+            StringStruct(u'InternalName', u'ResearchClaw'),
+            StringStruct(u'LegalCopyright', u'Copyright 2026 ResearchClaw Team'),
+            StringStruct(u'OriginalFilename', u'ResearchClaw.exe'),
+            StringStruct(u'ProductName', u'ResearchClaw'),
+            StringStruct(u'ProductVersion', u'0.1.0'),
+          ]
+        )
+      ]
+    ),
+    VarFileInfo([VarStruct(u'Translation', [1033, 1200])])
+  ]
+)
