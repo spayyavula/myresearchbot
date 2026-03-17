@@ -69,7 +69,7 @@ const PLATFORM_PRESETS: ProviderPreset[] = [
   {
     key: "openai",
     label: "OpenAI",
-    description: "官方 OpenAI 接口",
+    description: "Official OpenAI API",
     provider_type: "openai",
     base_url: "https://api.openai.com/v1",
     api_key_placeholder: "sk-...",
@@ -78,7 +78,7 @@ const PLATFORM_PRESETS: ProviderPreset[] = [
   {
     key: "deepseek",
     label: "DeepSeek",
-    description: "DeepSeek 官方 API",
+    description: "DeepSeek official API",
     provider_type: "deepseek",
     base_url: "https://api.deepseek.com/v1",
     api_key_placeholder: "sk-...",
@@ -86,8 +86,8 @@ const PLATFORM_PRESETS: ProviderPreset[] = [
   },
   {
     key: "dashscope",
-    label: "DashScope / 通义千问",
-    description: "阿里云百炼 OpenAI 兼容模式",
+    label: "DashScope / Tongyi Qianwen",
+    description: "Alibaba Cloud Bailian OpenAI-compatible mode",
     provider_type: "dashscope",
     base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1",
     api_key_placeholder: "sk-...",
@@ -96,7 +96,7 @@ const PLATFORM_PRESETS: ProviderPreset[] = [
   {
     key: "openrouter",
     label: "OpenRouter",
-    description: "OpenAI 兼容聚合网关",
+    description: "OpenAI-compatible aggregation gateway",
     provider_type: "openai",
     base_url: "https://openrouter.ai/api/v1",
     api_key_placeholder: "sk-or-...",
@@ -110,7 +110,7 @@ const PLATFORM_PRESETS: ProviderPreset[] = [
   {
     key: "siliconflow",
     label: "SiliconFlow",
-    description: "硅基流动 OpenAI 兼容接口",
+    description: "SiliconFlow OpenAI-compatible API",
     provider_type: "openai",
     base_url: "https://api.siliconflow.cn/v1",
     api_key_placeholder: "sk-...",
@@ -124,19 +124,19 @@ const PLATFORM_PRESETS: ProviderPreset[] = [
   {
     key: "ollama",
     label: "Ollama",
-    description: "本地 Ollama 服务",
+    description: "Local Ollama service",
     provider_type: "ollama",
     base_url: "http://127.0.0.1:11434/v1",
-    api_key_placeholder: "ollama 无需 API Key",
+    api_key_placeholder: "Ollama does not require an API Key",
     model_names: ["llama3.2", "qwen2.5", "deepseek-r1", "mistral"],
   },
   {
     key: "custom",
-    label: "自定义",
-    description: "手动填写 provider type / base_url / 模型",
+    label: "Custom",
+    description: "Manually fill in provider type / base_url / models",
     provider_type: "openai",
     base_url: "",
-    api_key_placeholder: "自定义 API Key",
+    api_key_placeholder: "Custom API Key",
     model_names: [],
   },
 ];
@@ -312,7 +312,7 @@ export default function ModelsPage() {
       );
       setLoaded(true);
     } catch (e: any) {
-      setError(e?.message || "加载失败");
+      setError(e?.message || "Load failed");
     }
   }
 
@@ -392,11 +392,11 @@ export default function ModelsPage() {
   async function onAdd() {
     const payload = toProviderPayload(addForm);
     if (!payload.name || !payload.provider_type) {
-      setError("名称和平台不能为空");
+      setError("Name and platform cannot be empty");
       return;
     }
     if (!payload.model_names || payload.model_names.length === 0) {
-      setError("至少选择一个模型");
+      setError("At least one model must be selected");
       return;
     }
 
@@ -406,9 +406,9 @@ export default function ModelsPage() {
       await createProvider(payload);
       cancelAdd();
       await onLoad();
-      showSuccess(`供应商 "${payload.name}" 已添加`);
+      showSuccess(`Provider "${payload.name}" added`);
     } catch (e: any) {
-      setError(e?.message || "添加失败");
+      setError(e?.message || "Add failed");
     } finally {
       setAddSaving(false);
     }
@@ -434,7 +434,7 @@ export default function ModelsPage() {
   async function onSaveEdit(name: string) {
     const payload = toProviderPayload(editForm);
     if (!payload.model_names || payload.model_names.length === 0) {
-      setError("至少选择一个模型");
+      setError("At least one model must be selected");
       return;
     }
 
@@ -453,9 +453,9 @@ export default function ModelsPage() {
       await updateProvider(name, updatePayload);
       setEditingName(null);
       await onLoad();
-      showSuccess(`供应商 "${name}" 设置已保存`);
+      showSuccess(`Provider "${name}" settings saved`);
     } catch (e: any) {
-      setError(e?.message || "保存失败");
+      setError(e?.message || "Save failed");
     } finally {
       setEditSaving(false);
     }
@@ -467,7 +467,7 @@ export default function ModelsPage() {
       await setProviderEnabled(provider.name, !provider.enabled);
       await onLoad();
     } catch (e: any) {
-      setError(e?.message || "切换失败");
+      setError(e?.message || "Toggle failed");
     }
   }
 
@@ -477,22 +477,22 @@ export default function ModelsPage() {
     try {
       await applyProvider(name);
       await onLoad();
-      showSuccess(`已将 "${name}" 应用到 Agent，配置生效`);
+      showSuccess(`"${name}" applied to Agent, configuration active`);
     } catch (e: any) {
-      setError(e?.message || "应用失败");
+      setError(e?.message || "Apply failed");
     } finally {
       setApplyingName(null);
     }
   }
 
   async function onDelete(name: string) {
-    if (!window.confirm(t('确定删除供应商 "{name}"？', { name }))) return;
+    if (!window.confirm(t('Confirm delete provider "{name}"?', { name }))) return;
     setError(null);
     try {
       await deleteProvider(name);
       await onLoad();
     } catch (e: any) {
-      setError(e?.message || "删除失败");
+      setError(e?.message || "Delete failed");
     }
   }
 
@@ -502,7 +502,7 @@ export default function ModelsPage() {
 
     return (
       <div style={{ gridColumn: "1 / -1" }}>
-        <label className="config-label">模型列表</label>
+        <label className="config-label">Model List</label>
         {options.length > 0 && (
           <datalist id={datalistId}>
             {options.map((option) => (
@@ -526,8 +526,8 @@ export default function ModelsPage() {
                 list={options.length > 0 ? datalistId : undefined}
                 placeholder={
                   options.length > 0
-                    ? "可下拉选择，也可直接输入新模型"
-                    : "输入模型名称"
+                    ? "Select from dropdown or type a new model"
+                    : "Enter model name"
                 }
                 value={modelName}
                 onChange={(e: ChangeEvent<HTMLInputElement>) =>
@@ -538,7 +538,7 @@ export default function ModelsPage() {
                 className="btn-secondary btn-sm"
                 onClick={() => removeModelRow(mode, index)}
                 disabled={form.model_names.length <= 1}
-                title="移除该模型"
+                title="Remove this model"
               >
                 <X size={13} />
               </button>
@@ -558,11 +558,10 @@ export default function ModelsPage() {
               onClick={() => addModelRow(mode)}
             >
               <Plus size={13} />
-              添加模型
+              Add Model
             </button>
             <span style={{ fontSize: 12, color: "var(--text-muted)" }}>
-              可直接输入一个新模型名；第一个模型会作为当前默认模型，用于「应用到
-              Agent」
+              You can type a new model name directly; the first model will be used as the default for "Apply to Agent"
             </span>
           </div>
         </div>
@@ -576,7 +575,7 @@ export default function ModelsPage() {
     return (
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
         <div>
-          <label className="config-label">平台模板 *</label>
+          <label className="config-label">Platform Template *</label>
           <select
             value={form.preset_key}
             onChange={(e: ChangeEvent<HTMLSelectElement>) =>
@@ -600,9 +599,9 @@ export default function ModelsPage() {
           </div>
         </div>
         <div>
-          <label className="config-label">名称 *</label>
+          <label className="config-label">Name *</label>
           <input
-            placeholder="例如：lab-gateway"
+            placeholder="e.g.: lab-gateway"
             value={form.name}
             onChange={(e: ChangeEvent<HTMLInputElement>) =>
               updateFormField(mode, "name", e.target.value)
@@ -635,14 +634,14 @@ export default function ModelsPage() {
               style={{ marginRight: 4, verticalAlign: "middle" }}
             />
             API Key
-            {mode === "edit" ? "（留空不修改）" : ""}
+            {mode === "edit" ? " (leave blank to keep unchanged)" : ""}
           </label>
           <input
             type="password"
             placeholder={
               hasApiKeyRequirement(form)
                 ? preset.api_key_placeholder
-                : "当前平台通常无需填写"
+                : "This platform usually does not require a key"
             }
             value={form.api_key}
             onChange={(e: ChangeEvent<HTMLInputElement>) =>
@@ -660,7 +659,7 @@ export default function ModelsPage() {
             Base URL
           </label>
           <input
-            placeholder="留空使用平台默认值"
+            placeholder="Leave blank to use platform default"
             value={form.base_url}
             onChange={(e: ChangeEvent<HTMLInputElement>) =>
               updateFormField(mode, "base_url", e.target.value)
@@ -698,13 +697,13 @@ export default function ModelsPage() {
     <div className="panel">
       <PageHeader
         eyebrow="Model Routing"
-        title="模型 & 供应商"
-        description="一个供应商卡片对应一个平台入口，可挂多个模型，并直接应用到当前 Agent 运行配置。"
+        title="Models & Providers"
+        description="Each provider card corresponds to a platform entry, can have multiple models attached, and can be applied directly to the current Agent runtime config."
         meta={
           <div className="page-header-meta-row">
-            <MetricPill label="供应商" value={providers.length} />
-            <MetricPill label="已启用" value={enabledProviderCount} />
-            <MetricPill label="可发现模型" value={availableModelCount} />
+            <MetricPill label="Providers" value={providers.length} />
+            <MetricPill label="Enabled" value={enabledProviderCount} />
+            <MetricPill label="Discoverable Models" value={availableModelCount} />
           </div>
         }
         actions={
@@ -712,15 +711,15 @@ export default function ModelsPage() {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜索供应商 / 模型 / base url"
+              placeholder="Search provider / model / base url"
             />
             <button className="btn-secondary" onClick={startAdd}>
               <Plus size={15} />
-              新增供应商
+              Add Provider
             </button>
             <button onClick={onLoad}>
               <RefreshCw size={15} />
-              刷新
+              Refresh
             </button>
           </div>
         }
@@ -749,8 +748,8 @@ export default function ModelsPage() {
 
       {showAdd && (
         <SurfaceCard
-          title="新增供应商"
-          description="可先用平台模板快速填充，再按实际部署环境修改 Base URL、模型列表和 Key。"
+          title="Add Provider"
+          description="Use a platform template to quickly fill in defaults, then adjust Base URL, model list, and Key for your actual deployment."
           className="mb-4"
         >
           {renderProviderForm(addForm, "add")}
@@ -760,11 +759,11 @@ export default function ModelsPage() {
           >
             <button className="btn-secondary" onClick={cancelAdd}>
               <X size={14} />
-              取消
+              Cancel
             </button>
             <button onClick={onAdd} disabled={addSaving}>
               <Save size={14} />
-              {addSaving ? "保存中..." : "添加"}
+              {addSaving ? "Saving..." : "Add"}
             </button>
           </div>
         </SurfaceCard>
@@ -773,12 +772,12 @@ export default function ModelsPage() {
       {!loaded && !showAdd && (
         <EmptyState
           icon={<Server size={28} />}
-          title="加载供应商配置"
-          description="点击刷新查看已配置的供应商，或新增一个"
+          title="Load Provider Config"
+          description="Click refresh to view configured providers, or add a new one"
           action={
             <button onClick={onLoad}>
               <RefreshCw size={15} />
-              加载
+              Load
             </button>
           }
         />
@@ -789,18 +788,18 @@ export default function ModelsPage() {
           {providers.length === 0 ? (
             <EmptyState
               icon={<Server size={28} />}
-              title="暂无供应商"
-              description="点击右上角「新增供应商」添加第一个 LLM 供应商"
+              title="No Providers"
+              description='Click "Add Provider" in the top right to add your first LLM provider'
             />
           ) : (
             <SurfaceCard
-              title="供应商列表"
-              description="启用仅代表该入口可用；“应用”会把当前入口写入 Agent 的活动模型配置。"
+              title="Provider List"
+              description="Enabling means the entry is available. Apply writes the current entry into the active model config."
             >
               <div className="card-list animate-list">
                 {filteredProviders.length === 0 && (
                   <div className="empty-inline">
-                    当前筛选条件下没有匹配供应商
+                    No matching providers for current filter
                   </div>
                 )}
                 {filteredProviders.map((provider) => {
@@ -825,7 +824,7 @@ export default function ModelsPage() {
                             </span>
                             {provider.enabled && (
                               <span style={{ marginLeft: 6 }}>
-                                <Badge variant="success">已启用</Badge>
+                                <Badge variant="success">Enabled</Badge>
                               </span>
                             )}
                           </div>
@@ -889,12 +888,12 @@ export default function ModelsPage() {
                               className="btn-secondary btn-sm"
                               onClick={() => onApply(provider.name)}
                               disabled={applyingName === provider.name}
-                              title="应用到 Agent（热重载）"
+                              title="Apply to Agent (hot reload)"
                             >
                               <Play size={13} />
                               {applyingName === provider.name
-                                ? "应用中..."
-                                : "应用"}
+                                ? "Applying..."
+                                : "Apply"}
                             </button>
                           )}
                           <button
@@ -904,7 +903,7 @@ export default function ModelsPage() {
                                 ? cancelEdit()
                                 : startEdit(provider)
                             }
-                            title="编辑设置"
+                            title="Edit settings"
                           >
                             {editingName === provider.name ? (
                               <X size={13} />
@@ -915,7 +914,7 @@ export default function ModelsPage() {
                           <button
                             className="btn-danger btn-sm"
                             onClick={() => onDelete(provider.name)}
-                            title="删除"
+                            title="Delete"
                           >
                             <Trash2 size={13} />
                           </button>
@@ -946,7 +945,7 @@ export default function ModelsPage() {
                               onClick={cancelEdit}
                             >
                               <X size={13} />
-                              取消
+                              Cancel
                             </button>
                             <button
                               className="btn-sm"
@@ -954,7 +953,7 @@ export default function ModelsPage() {
                               disabled={editSaving}
                             >
                               <Save size={13} />
-                              {editSaving ? "保存中..." : "保存设置"}
+                              {editSaving ? "Saving..." : "Save Settings"}
                             </button>
                           </div>
                         </div>

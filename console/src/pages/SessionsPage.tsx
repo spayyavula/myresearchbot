@@ -94,7 +94,7 @@ export default function SessionsPage() {
     const targetAgentId = resolveSessionAgentId(session, activeAgent);
     if (
       !window.confirm(
-        t("确认删除会话 {id} 吗？", { id: sessionId.slice(0, 8) }),
+        t("Are you sure you want to delete session \"{id}\"?", { id: sessionId.slice(0, 8) }),
       )
     ) {
       return;
@@ -119,15 +119,13 @@ export default function SessionsPage() {
     <div className="panel">
       <PageHeader
         eyebrow="Conversation Archive"
-        title={t("会话管理")}
-        description={t(
-          "按 Agent 查看历史会话，快速恢复研究线程并继续推进当前任务。",
-        )}
+        title="Session Management"
+        description="Browse session history by agent, resume research threads quickly, and continue the current task."
         meta={
           <div className="page-header-meta-row">
-            <MetricPill label={t("会话数")} value={sessions.length} />
-            <MetricPill label="Agent 视图" value={activeAgent} />
-            <MetricPill label={t("可选 Agent")} value={agents.length} />
+            <MetricPill label="Sessions" value={sessions.length} />
+            <MetricPill label="Agent View" value={activeAgent} />
+            <MetricPill label="Available Agents" value={agents.length} />
           </div>
         }
         actions={
@@ -138,7 +136,7 @@ export default function SessionsPage() {
                 value={activeAgent}
                 onChange={(e) => setActiveAgent(e.target.value)}
               >
-                <option value="all">全部 Agent</option>
+                <option value="all">All Agents</option>
                 {agents.map((agent) => (
                   <option key={String(agent.id)} value={String(agent.id)}>
                     {String(agent.id)}
@@ -147,17 +145,17 @@ export default function SessionsPage() {
               </select>
             </div>
             <div className="filter-field filter-field-grow">
-              <span className="filter-field-label">搜索</span>
+              <span className="filter-field-label">Search</span>
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="搜索标题 / session id / agent"
+                placeholder="Search title / session id / agent"
               />
             </div>
             <div className="filter-toolbar-actions">
               <button onClick={onLoad}>
                 <RefreshCw size={15} />
-                刷新会话
+                Refresh Sessions
               </button>
             </div>
           </div>
@@ -167,12 +165,12 @@ export default function SessionsPage() {
       {!loaded && sessions.length === 0 && (
         <EmptyState
           icon={<MessageCircle size={28} />}
-          title={t("加载会话列表")}
-          description={t("查看和管理所有 Agent 交互会话")}
+          title={t("Loading Session List")}
+          description={t("View and manage all agent interaction sessions")}
           action={
             <button onClick={onLoad}>
               <RefreshCw size={15} />
-              {t("加载")}
+              {t("Load")}
             </button>
           }
         />
@@ -180,7 +178,7 @@ export default function SessionsPage() {
 
       {loaded && query.trim() && (
         <NoticeBanner variant="info">
-          {t("当前筛选结果 {filtered} / {total}", {
+          {t("Filtered results {filtered} / {total}", {
             filtered: filteredSessions.length,
             total: sessions.length,
           })}
@@ -188,15 +186,15 @@ export default function SessionsPage() {
       )}
 
       <SurfaceCard
-        title={t("会话列表")}
+        title={t("Session List")}
         description={t(
-          "可以直接查看详情、继续对话，或者按 Agent 范围清理历史会话。",
+          "View details, continue the conversation, or clear session history by agent.",
         )}
       >
         <div className="card-list animate-list">
           {filteredSessions.length === 0 && (
             <div className="empty-inline">
-              {t("当前筛选条件下没有匹配会话")}
+              {t("No sessions match the current filters")}
             </div>
           )}
           {filteredSessions.map((session: SessionItem) => (
@@ -216,7 +214,7 @@ export default function SessionsPage() {
                     size={11}
                     style={{ marginRight: 2, verticalAlign: "middle" }}
                   />
-                  {t("{count} 条消息", {
+                  {t("{count} messages", {
                     count: session.message_count ?? 0,
                   })}
                 </div>
@@ -232,18 +230,18 @@ export default function SessionsPage() {
                   onClick={() => onOpen(session)}
                 >
                   <Eye size={14} />
-                  查看
+                  View
                 </button>
                 <button className="btn-sm" onClick={() => onContinue(session)}>
                   <PlayCircle size={14} />
-                  继续对话
+                  Continue Chat
                 </button>
                 <button
                   className="btn-sm danger"
                   onClick={() => onDelete(session)}
                 >
                   <Trash2 size={14} />
-                  删除
+                  Delete
                 </button>
               </div>
             </div>
@@ -252,7 +250,7 @@ export default function SessionsPage() {
       </SurfaceCard>
 
       {selected && (
-        <DetailModal title="会话详情" onClose={() => setSelected(null)}>
+        <DetailModal title="Session Detail" onClose={() => setSelected(null)}>
           <pre className="pre">{JSON.stringify(selected, null, 2)}</pre>
         </DetailModal>
       )}

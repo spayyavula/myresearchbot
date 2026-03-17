@@ -165,10 +165,31 @@ export function EmptyState({
 }
 
 /* ---------- Loading ---------- */
-export function Loading({ text = "加载中..." }: { text?: string }) {
+export function Loading({ text = "Loading..." }: { text?: string }) {
   return (
     <div className="loading-overlay">
-      <div className="spinner" />
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 28 28"
+        fill="none"
+        style={{ animation: "spin 0.9s linear infinite" }}
+        aria-hidden="true"
+      >
+        <circle
+          cx="14"
+          cy="14"
+          r="11"
+          stroke="rgba(13,184,184,0.15)"
+          strokeWidth="2.5"
+        />
+        <path
+          d="M14 3 A11 11 0 0 1 25 14"
+          stroke="var(--brand-400)"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+      </svg>
       <span>{text}</span>
     </div>
   );

@@ -41,17 +41,17 @@ export default function EnvironmentsPage() {
   return (
     <div className="panel">
       <PageHeader
-        title="环境变量"
-        description="管理 API 密钥和环境配置参数"
+        title="Environment Variables"
+        description="Manage API keys and environment configuration"
         actions={
           <div className="row">
             <button className="btn-secondary" onClick={onLoad}>
               <Download size={15} />
-              加载
+              Load
             </button>
             <button onClick={onSave} disabled={saving}>
               <Save size={15} />
-              {saving ? "保存中..." : "保存"}
+              {saving ? "Saving..." : "Save"}
             </button>
           </div>
         }
@@ -60,12 +60,12 @@ export default function EnvironmentsPage() {
       {!loaded && (
         <EmptyState
           icon={<KeyRound size={28} />}
-          title="加载环境变量"
-          description="管理 API 密钥、模型配置等环境变量"
+          title="Load environment variables"
+          description="Manage API keys, model configs, and other environment variables"
           action={
             <button onClick={onLoad}>
               <RefreshCw size={15} />
-              加载
+              Load
             </button>
           }
         />

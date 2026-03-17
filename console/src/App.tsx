@@ -79,69 +79,69 @@ type TopLink = {
 
 const navSectionConfigs: NavSectionConfig[] = [
   {
-    title: "研究",
+    title: "Research",
     items: [
       {
         to: "/chat",
-        label: "AI 对话",
+        label: "AI Chat",
         icon: MessageSquare,
         tone: "brand",
       },
       {
         to: "/papers",
-        label: "论文检索",
+        label: "Paper Search",
         icon: FileText,
         tone: "teal",
       },
     ],
   },
   {
-    title: "控制",
+    title: "Control",
     items: [
       {
         to: "/channels",
-        label: "频道",
+        label: "Channels",
         icon: Radio,
         tone: "blue",
       },
       {
         to: "/sessions",
-        label: "会话",
+        label: "Sessions",
         icon: MessageCircle,
         tone: "green",
       },
       {
         to: "/cron-jobs",
-        label: "定时任务",
+        label: "Cron Jobs",
         icon: Timer,
         tone: "amber",
       },
       {
         to: "/heartbeat",
-        label: "心跳",
+        label: "Heartbeat",
         icon: Heart,
         tone: "danger",
       },
       {
         to: "/status",
-        label: "系统状态",
+        label: "System Status",
         icon: Activity,
         tone: "violet",
       },
     ],
   },
   {
-    title: "智能体",
+    title: "Agent",
     items: [
       {
         to: "/workspace",
-        label: "工作区",
+        label: "Workspace",
         icon: FolderOpen,
         tone: "slate",
       },
       {
         to: "/skills",
-        label: "技能",
+        label: "Skills",
         icon: Puzzle,
         tone: "brand",
       },
@@ -153,24 +153,24 @@ const navSectionConfigs: NavSectionConfig[] = [
       },
       {
         to: "/agent-config",
-        label: "Agent 配置",
+        label: "Agent Config",
         icon: Settings,
         tone: "violet",
       },
     ],
   },
   {
-    title: "设置",
+    title: "Settings",
     items: [
       {
         to: "/models",
-        label: "模型",
+        label: "Models",
         icon: Cpu,
         tone: "blue",
       },
       {
         to: "/environments",
-        label: "环境变量",
+        label: "Environment Variables",
         icon: KeyRound,
         tone: "amber",
       },
@@ -200,15 +200,15 @@ function buildNavSections(): NavSection[] {
   }));
 }
 
-function buildTopLinks(locale: "zh" | "en"): TopLink[] {
+function buildTopLinks(_locale: "zh" | "en"): TopLink[] {
   return [
     {
       label: "GitHub",
-      href: "https://github.com/ymx10086/ResearchClaw",
+      href: "https://github.com/spayyavula/myresearchbot",
       icon: <Github size={14} />,
     },
     {
-      label: locale === "zh" ? "社区" : "Community",
+      label: "Community",
       href: "https://github.com/orgs/Research-Equality/repositories",
       icon: <Users size={14} />,
     },
@@ -218,12 +218,12 @@ function buildTopLinks(locale: "zh" | "en"): TopLink[] {
       icon: <Mail size={14} />,
     },
     {
-      label: locale === "zh" ? "文档" : "Docs",
-      href: "https://ymx10086.github.io/ResearchClaw/",
+      label: "Docs",
+      href: "https://github.com/spayyavula/myresearchbot",
       icon: <BookOpen size={14} />,
     },
     {
-      label: locale === "zh" ? "关于我" : "About Me",
+      label: "About Me",
       href: "https://github.com/ymx10086",
       icon: <Github size={14} />,
     },
@@ -232,7 +232,7 @@ function buildTopLinks(locale: "zh" | "en"): TopLink[] {
 
 export default function App() {
   const location = useLocation();
-  const { locale, setLocale, t } = useI18n();
+  const { locale, setLocale } = useI18n();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const navSections = buildNavSections();
   const topLinks = buildTopLinks(locale);
@@ -243,19 +243,28 @@ export default function App() {
         <div className="brand">
           <div className="brand-title">
             <div className="brand-logo">
-              <img
-                src="/researchclaw-symbol.png"
-                alt="ResearchClaw Symbol"
-                className="brand-symbol-img"
-              />
+              <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="34" height="34" rx="8" fill="url(#logo-grad)" />
+                <circle cx="12" cy="13" r="2.5" fill="#0c1520" />
+                <circle cx="22" cy="13" r="2.5" fill="#0c1520" />
+                <circle cx="12" cy="13" r="1.2" fill="#0db8b8" />
+                <circle cx="22" cy="13" r="1.2" fill="#0db8b8" />
+                <path d="M10 20 Q17 25 24 20" stroke="#0c1520" strokeWidth="2" strokeLinecap="round" fill="none" />
+                <rect x="7" y="5" width="4" height="2" rx="1" fill="#0c1520" opacity="0.5" />
+                <rect x="23" y="5" width="4" height="2" rx="1" fill="#0c1520" opacity="0.5" />
+                <path d="M8 27 L13 27 L13 30 Q10.5 32 8 30 Z" fill="url(#logo-grad)" opacity="0.6" />
+                <path d="M21 27 L26 27 L26 30 Q23.5 32 21 30 Z" fill="url(#logo-grad)" opacity="0.6" />
+                <defs>
+                  <linearGradient id="logo-grad" x1="0" y1="0" x2="34" y2="34">
+                    <stop offset="0%" stopColor="#0db8b8" />
+                    <stop offset="100%" stopColor="#0a8f8f" />
+                  </linearGradient>
+                </defs>
+              </svg>
             </div>
             <div>
-              <img
-                src="/researchclaw-logo.png"
-                alt="ResearchClaw"
-                className="brand-wordmark-img"
-              />
-              <p className="brand-mission">{t("让重复退场，让创造登场。")}</p>
+              <span className="brand-wordmark">ResearchBot</span>
+              <p className="brand-mission">Where repetition exits, creation enters.</p>
             </div>
           </div>
         </div>
@@ -284,7 +293,7 @@ export default function App() {
         <div className="sidebar-footer">
           <div className="sidebar-footer-badge">
             <span className="sidebar-footer-dot" />
-            {t("ResearchClaw 运行中")}
+            ResearchBot Running
           </div>
         </div>
       </aside>
@@ -293,7 +302,7 @@ export default function App() {
         <button
           type="button"
           className="sidebar-backdrop"
-          aria-label={t("关闭导航")}
+          aria-label="Close navigation"
           onClick={() => setSidebarOpen(false)}
         />
       )}
@@ -304,7 +313,7 @@ export default function App() {
             <button
               type="button"
               className="mobile-sidebar-toggle"
-              aria-label={sidebarOpen ? t("关闭导航") : t("打开导航")}
+              aria-label={sidebarOpen ? "Close navigation" : "Open navigation"}
               onClick={() => setSidebarOpen((value) => !value)}
             >
               {sidebarOpen ? <X size={18} /> : <Menu size={18} />}
@@ -326,14 +335,14 @@ export default function App() {
           </div>
           <div className="console-topbar-right">
             <label className="console-locale-picker">
-              <span className="console-locale-label">{t("语言")}</span>
+              <span className="console-locale-label">Language</span>
               <div className="console-locale-select-wrap">
                 <select
                   value={locale}
                   onChange={(e) => setLocale(e.target.value as "zh" | "en")}
-                  aria-label={t("切换语言")}
+                  aria-label="Switch language"
                 >
-                  <option value="zh">{t("中文")}</option>
+                  <option value="zh">Chinese</option>
                   <option value="en">English</option>
                 </select>
                 <ChevronDown size={14} className="console-locale-chevron" />

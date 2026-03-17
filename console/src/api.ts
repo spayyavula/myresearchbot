@@ -711,7 +711,7 @@ export function streamChat(
           raw,
         )
       ) {
-        return "网络连接失败：请确认后端服务可用并检查浏览器网络/代理设置。";
+        return "Network connection failed: please confirm the backend is running and check your network/proxy settings.";
       }
       return raw || "Unknown error";
     };
@@ -789,7 +789,7 @@ export function streamChat(
       // If stream can't be established in time, fail fast.
       armTimer(
         STREAM_OPEN_TIMEOUT_MS,
-        "流式连接超时：后端响应过慢或网络不稳定。",
+        "Stream connection timeout: backend is responding too slowly or network is unstable.",
       );
 
       const res = await fetch("/api/agent/chat/stream", {
@@ -814,7 +814,7 @@ export function streamChat(
       // Stream established; now monitor inactivity.
       armTimer(
         STREAM_IDLE_TIMEOUT_MS,
-        "流式连接中断：长时间未收到数据，请重试。",
+        "Stream interrupted: no data received for a long time, please retry.",
       );
 
       const reader = res.body.getReader();
@@ -826,7 +826,7 @@ export function streamChat(
         if (done) break;
         armTimer(
           STREAM_IDLE_TIMEOUT_MS,
-          "流式连接中断：长时间未收到数据，请重试。",
+          "Stream interrupted: no data received for a long time, please retry.",
         );
 
         buffer += decoder.decode(value, { stream: true });
@@ -858,8 +858,8 @@ export function streamChat(
         onEvent({
           type: "error",
           content: sawAnyStreamEvent
-            ? "流式连接已结束，但未收到完成信号。"
-            : "流式连接未返回有效数据。",
+            ? "Stream ended without receiving a completion signal."
+            : "Stream returned no valid data.",
           session_id: sessionId,
         });
       }

@@ -7,7 +7,7 @@ import type { PaperItem } from "../types";
 import { PageHeader, EmptyState } from "../components/ui";
 
 export default function PapersPage() {
-  const { t } = useI18n();
+  useI18n();
   const [paperQuery, setPaperQuery] = useState(
     "large language model reasoning",
   );
@@ -27,7 +27,7 @@ export default function PapersPage() {
       const result = await searchArxiv(normalizedPaperQuery);
       setPapers(result);
     } catch (error) {
-      setPapers([{ title: t("检索失败: {error}", { error: String(error) }) }]);
+      setPapers([{ title: `Search failed: ${String(error)}` }]);
     } finally {
       setPaperLoading(false);
     }
@@ -36,8 +36,8 @@ export default function PapersPage() {
   return (
     <div className="panel">
       <PageHeader
-        title={t("论文检索")}
-        description={t("从 ArXiv 搜索最新学术论文，快速了解研究动态")}
+        title="Paper Search"
+        description="Search the latest papers from ArXiv and get up to speed on current research quickly."
       />
 
       <div className="search-bar">
@@ -46,7 +46,7 @@ export default function PapersPage() {
           onChange={(e: ChangeEvent<HTMLInputElement>) =>
             setPaperQuery(e.target.value)
           }
-          placeholder={t("输入研究主题关键词...")}
+          placeholder="Enter research topic keywords..."
           onKeyDown={(e) => {
             if (e.key === "Enter") {
               void onSearchPapers();
@@ -60,23 +60,23 @@ export default function PapersPage() {
           disabled={paperLoading || !normalizedPaperQuery}
         >
           <Search size={15} />
-          {paperLoading ? t("检索中...") : t("检索 ArXiv")}
+          {paperLoading ? "Searching..." : "Search ArXiv"}
         </button>
       </div>
 
       {showInitialEmptyState && (
         <EmptyState
           icon={<FileText size={28} />}
-          title={t("搜索学术论文")}
-          description={t("输入主题或关键词，从 ArXiv 获取相关研究论文")}
+          title="Search Academic Papers"
+          description="Enter a topic or keywords to fetch relevant papers from ArXiv."
         />
       )}
 
       {showNoResultsState && (
         <EmptyState
           icon={<Search size={28} />}
-          title={t("未找到相关论文")}
-          description={t("请尝试使用不同的关键词进行搜索")}
+          title="No relevant papers found"
+          description="Try searching with a different set of keywords."
         />
       )}
 
@@ -100,14 +100,14 @@ export default function PapersPage() {
               {paper.authors && paper.authors.length > 0 && (
                 <span className="paper-meta-item">
                   <Users size={12} />
-                  {t("{count} 位作者", { count: paper.authors.length })}
+                  {`${paper.authors.length} authors`}
                 </span>
               )}
             </div>
             {paper.authors && paper.authors.length > 0 && (
               <p className="text-xs muted mt-2">
                 {paper.authors.slice(0, 5).join(", ")}
-                {paper.authors.length > 5 && t("等")}
+                {paper.authors.length > 5 && " et al."}
               </p>
             )}
             {paper.summary && (

@@ -143,7 +143,7 @@ export default function WorkspacePage() {
     try {
       await saveWorkspaceFileContent(selectedPath, content);
       setOriginalContent(content);
-      setNotice(`已保存 ${selectedPath}`);
+      setNotice(`Saved ${selectedPath}`);
       await onLoad();
     } finally {
       setSaving(false);
@@ -159,14 +159,14 @@ export default function WorkspacePage() {
     <div className="panel">
       <PageHeader
         eyebrow="Workspace Control"
-        title="工作区文件"
-        description="集中查看并编辑关键运行文件，把配置、技能、心跳、定时和记忆内容维持在同一工作区里。"
+        title="Workspace Files"
+        description="View and edit key runtime files in one place. Keep config, skills, heartbeat, cron, and memory content in the same workspace."
         meta={
           <div className="page-header-meta-row">
-            <MetricPill label="关键文件" value={files.length} />
-            <MetricPill label="当前文件" value={selectedPath || "-"} />
+            <MetricPill label="Key Files" value={files.length} />
+            <MetricPill label="Current File" value={selectedPath || "-"} />
             <MetricPill
-              label="编辑状态"
+              label="Edit Status"
               value={hasChanges ? "Unsaved" : "Synced"}
             />
           </div>
@@ -174,7 +174,7 @@ export default function WorkspacePage() {
         actions={
           <button onClick={onLoad}>
             <RefreshCw size={15} />
-            刷新工作区
+            Refresh Workspace
           </button>
         }
       />
@@ -188,12 +188,12 @@ export default function WorkspacePage() {
               <FolderOpen size={20} />
             </IconBadge>
           }
-          title="加载工作区信息"
-          description="展示关键文件并支持在线修改"
+          title="Load Workspace Info"
+          description="Display key files and support online editing"
           action={
             <button onClick={onLoad}>
               <RefreshCw size={15} />
-              加载
+              Load
             </button>
           }
         />
@@ -201,13 +201,13 @@ export default function WorkspacePage() {
 
       {relations && (
         <SurfaceCard
-          title="工作区关系图"
-          description="帮助你快速确认会话、技能、定时任务、心跳和配置之间的连接关系。"
+          title="Workspace Relations"
+          description="Quickly confirm connection relationships between sessions, skills, cron jobs, heartbeat, and config."
           className="mb-4"
         >
           <div className="workspace-rel-grid mt-3">
             <div className="workspace-rel-card">
-              <div className="workspace-rel-title">对话</div>
+              <div className="workspace-rel-title">Chat</div>
               <div className="workspace-rel-value">
                 <IconBadge tone="blue" size="sm">
                   <MessageCircle size={12} />
@@ -219,7 +219,7 @@ export default function WorkspacePage() {
               </div>
             </div>
             <div className="workspace-rel-card">
-              <div className="workspace-rel-title">技能</div>
+              <div className="workspace-rel-title">Skills</div>
               <div className="workspace-rel-value">
                 <IconBadge tone="violet" size="sm">
                   <Puzzle size={12} />
@@ -231,7 +231,7 @@ export default function WorkspacePage() {
               </div>
             </div>
             <div className="workspace-rel-card">
-              <div className="workspace-rel-title">定时任务</div>
+              <div className="workspace-rel-title">Cron Jobs</div>
               <div className="workspace-rel-value">
                 <IconBadge tone="amber" size="sm">
                   <Timer size={12} />
@@ -241,7 +241,7 @@ export default function WorkspacePage() {
               <div className="workspace-rel-meta">enabled / total</div>
             </div>
             <div className="workspace-rel-card">
-              <div className="workspace-rel-title">心跳</div>
+              <div className="workspace-rel-title">Heartbeat</div>
               <div className="workspace-rel-value">
                 <IconBadge tone="danger" size="sm">
                   <Heart size={12} />
@@ -254,7 +254,7 @@ export default function WorkspacePage() {
               </div>
             </div>
             <div className="workspace-rel-card">
-              <div className="workspace-rel-title">配置</div>
+              <div className="workspace-rel-title">Config</div>
               <div className="workspace-rel-value">
                 <IconBadge tone="teal" size="sm">
                   <Settings size={12} />
@@ -288,16 +288,16 @@ export default function WorkspacePage() {
         <div className="workspace-file-list surface-card">
           <div className="surface-card-head">
             <div>
-              <h3>关键文件</h3>
+              <h3>Key Files</h3>
               <p>
-                按分类快速切换，适合维护 `config.json`、`AGENTS.md` 等核心文件。
+                Quickly switch by category, ideal for maintaining core files like `config.json` and `AGENTS.md`.
               </p>
             </div>
           </div>
           <input
             value={fileQuery}
             onChange={(e) => setFileQuery(e.target.value)}
-            placeholder="搜索文件路径或分类"
+            placeholder="Search file path or category"
             style={{ marginBottom: 12 }}
           />
           {Array.from(grouped.entries()).map(([group, items]) => (
@@ -316,8 +316,8 @@ export default function WorkspacePage() {
                     <span className="workspace-file-path">{file.path}</span>
                   </div>
                   <div className="workspace-file-meta">
-                    {file.required && <Badge variant="warning">必需</Badge>}
-                    {!file.exists && <Badge variant="neutral">未创建</Badge>}
+                    {file.required && <Badge variant="warning">Required</Badge>}
+                    {!file.exists && <Badge variant="neutral">Not Created</Badge>}
                     {file.exists && <span>{fmtBytes(file.size)}</span>}
                   </div>
                 </button>
@@ -325,14 +325,14 @@ export default function WorkspacePage() {
             </div>
           ))}
           {grouped.size === 0 && (
-            <div className="empty-inline">当前筛选条件下没有匹配文件</div>
+            <div className="empty-inline">No matching files for current filter</div>
           )}
         </div>
 
         <div className="workspace-editor surface-card">
           <div className="workspace-editor-head">
             <div>
-              <h3>{selectedPath || "请选择文件"}</h3>
+              <h3>{selectedPath || "Select a file"}</h3>
               {workspace?.working_dir && (
                 <div className="muted text-xs mt-2">
                   WORKING_DIR: {workspace.working_dir}
@@ -346,7 +346,7 @@ export default function WorkspacePage() {
                 disabled={!selectedPath || !hasChanges || saving}
               >
                 <RotateCcw size={14} />
-                重置
+                Reset
               </button>
               <button
                 className="btn-sm"
@@ -354,13 +354,13 @@ export default function WorkspacePage() {
                 disabled={!selectedPath || !hasChanges || saving}
               >
                 <Save size={14} />
-                {saving ? "保存中..." : "保存"}
+                {saving ? "Saving..." : "Save"}
               </button>
             </div>
           </div>
 
           {loading ? (
-            <Loading text="加载文件中..." />
+            <Loading text="Loading file..." />
           ) : (
             <textarea
               className="workspace-editor-textarea"
@@ -368,8 +368,8 @@ export default function WorkspacePage() {
               onChange={(e) => setContent(e.target.value)}
               placeholder={
                 selectedPath
-                  ? "文件内容为空，可直接编辑后保存"
-                  : "左侧选择文件后可编辑"
+                  ? "File is empty, you can edit and save directly"
+                  : "Select a file on the left to edit"
               }
               disabled={!selectedPath}
             />

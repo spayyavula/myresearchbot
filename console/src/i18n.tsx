@@ -291,8 +291,8 @@ const EN_DICT: Record<string, string> = {
   供应商: "Providers",
   可发现模型: "Discoverable Models",
   供应商列表: "Provider List",
-  "启用仅代表该入口可用；“应用”会把当前入口写入 Agent 的活动模型配置。":
-    'Enabled only means the endpoint is available; "Apply" writes the current endpoint into the agent\'s active model config.',
+  "启用仅代表该入口可用；\u201c应用\u201d会把当前入口写入 Agent 的活动模型配置。":
+    "Enabled only means the endpoint is available. Apply writes the current endpoint into the active model config.",
   "管理 API 密钥和环境配置参数":
     "Manage API keys and environment configuration parameters",
   "管理 Model Context Protocol 客户端连接":
@@ -312,10 +312,10 @@ const EN_DICT: Record<string, string> = {
 };
 
 function normalizeLocale(input: string | null | undefined): Locale {
-  if (!input) return "zh";
+  if (!input) return "en";
   const v = input.toLowerCase();
-  if (v.startsWith("en")) return "en";
-  return "zh";
+  if (v === "zh") return "zh";
+  return "en";
 }
 
 function formatTemplate(
@@ -357,10 +357,7 @@ export function getStoredLocale(): Locale {
   } catch {
     // ignore
   }
-  if (typeof navigator !== "undefined") {
-    return normalizeLocale(navigator.language);
-  }
-  return "zh";
+  return "en";
 }
 
 type I18nContextValue = {

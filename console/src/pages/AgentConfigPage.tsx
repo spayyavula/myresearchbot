@@ -42,7 +42,7 @@ export default function AgentConfigPage() {
     setSaving(true);
     try {
       await updateAgentRunningConfig(config);
-      setNotice("Agent 运行配置已保存");
+      setNotice("Agent running config saved");
       await onLoad();
     } finally {
       setSaving(false);
@@ -53,23 +53,23 @@ export default function AgentConfigPage() {
     <div className="panel">
       <PageHeader
         eyebrow="Runtime Tuning"
-        title="Agent 配置"
-        description="把高频运行参数放在一处调优，平衡推理深度、上下文长度和交互速度。"
+        title="Agent Config"
+        description="Tune high-frequency runtime parameters in one place to balance reasoning depth, context length, and interaction speed."
         meta={
           <div className="page-header-meta-row">
-            <MetricPill label="最大迭代" value={config.max_iters} />
-            <MetricPill label="上下文上限" value={config.max_input_length} />
+            <MetricPill label="Max Iterations" value={config.max_iters} />
+            <MetricPill label="Context Limit" value={config.max_input_length} />
           </div>
         }
         actions={
           <div className="row">
             <button className="btn-secondary" onClick={onLoad}>
               <Download size={15} />
-              {loaded ? "重新加载" : "加载配置"}
+              {loaded ? "Reload" : "Load Config"}
             </button>
             <button onClick={onSave} disabled={saving}>
               <Save size={15} />
-              {saving ? "保存中..." : "保存"}
+              {saving ? "Saving..." : "Save"}
             </button>
           </div>
         }
@@ -80,20 +80,20 @@ export default function AgentConfigPage() {
       {!loaded ? (
         <EmptyState
           icon={<Settings size={28} />}
-          title="加载 Agent 配置"
-          description="点击上方加载按钮获取当前配置"
+          title="Load Agent Config"
+          description="Click the load button above to fetch the current config"
           action={
             <button onClick={onLoad}>
               <Download size={15} />
-              加载
+              Load
             </button>
           }
         />
       ) : (
         <div className="dashboard-grid">
           <SurfaceCard
-            title="推理步数"
-            description="适合控制任务深度。数值越高，复杂任务成功率更高，但成本和时延也会上升。"
+            title="Reasoning Steps"
+            description="Useful for controlling task depth. Higher values improve complex task success rates, but increase cost and latency."
             className="span-6"
           >
             <div className="config-card refined">
@@ -102,9 +102,9 @@ export default function AgentConfigPage() {
                   size={14}
                   style={{ marginRight: 6, verticalAlign: "middle" }}
                 />
-                最大迭代次数
+                Max Iterations
               </div>
-              <div className="config-desc">Agent 单次任务的最大推理步数</div>
+              <div className="config-desc">Maximum reasoning steps allowed for a single agent task</div>
               <input
                 type="number"
                 value={config.max_iters}
@@ -114,8 +114,8 @@ export default function AgentConfigPage() {
           </SurfaceCard>
 
           <SurfaceCard
-            title="上下文容量"
-            description="适合控制单次任务能容纳的上下文长度，直接影响长论文和长工具输出的可处理范围。"
+            title="Context Capacity"
+            description="Useful for controlling how much context a single task can hold, directly affecting long papers and long tool outputs."
             className="span-6"
           >
             <div className="config-card refined">
@@ -124,9 +124,9 @@ export default function AgentConfigPage() {
                   size={14}
                   style={{ marginRight: 6, verticalAlign: "middle" }}
                 />
-                最大输入长度
+                Max Input Length
               </div>
-              <div className="config-desc">单次输入的最大 token 数量</div>
+              <div className="config-desc">Maximum tokens allowed for a single input</div>
               <input
                 type="number"
                 value={config.max_input_length}

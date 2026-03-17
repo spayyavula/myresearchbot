@@ -138,7 +138,7 @@ function shouldRetryOverview(overview: OverviewState): boolean {
 }
 
 export default function StatusPage() {
-  const { t } = useI18n();
+  useI18n();
   const [overview, setOverview] = useState<OverviewState>(INITIAL_OVERVIEW);
   const [control, setControl] = useState<any>(null);
   const [logTail, setLogTail] = useState<string>("");
@@ -226,34 +226,32 @@ export default function StatusPage() {
     <div className="panel">
       <PageHeader
         eyebrow="Control Plane"
-        title={t("系统状态")}
-        description={t(
-          "集中查看服务健康、自动化执行、模型使用和控制面运行态。",
-        )}
+        title="System Status"
+        description="Inspect service health, automation runs, model usage, and control-plane runtime in one place."
         meta={
           <div className="page-header-meta-row">
             <MetricPill
               label="API"
-              value={overview.health === "ok" ? t("正常") : overview.health}
+              value={overview.health === "ok" ? "Healthy" : overview.health}
             />
             <MetricPill
               label="Agent"
               value={
                 overview.running === null
-                  ? t("未知")
+                  ? "Unknown"
                   : overview.running
-                  ? t("运行中")
-                  : t("已停止")
+                  ? "Running"
+                  : "Stopped"
               }
             />
             <MetricPill
               label="Heartbeat"
               value={
                 overview.heartbeatEnabled === null
-                  ? t("未知")
+                  ? "Unknown"
                   : overview.heartbeatEnabled
-                  ? t("启用")
-                  : t("关闭")
+                  ? "Enabled"
+                  : "Off"
               }
             />
           </div>
@@ -273,25 +271,25 @@ export default function StatusPage() {
               disabled={loading}
             >
               <Zap size={15} />
-              {t("热重载")}
+              Hot Reload
             </button>
             <button onClick={onRefreshStatus} disabled={loading}>
               <RefreshCw size={15} className={loading ? "spinner" : ""} />
-              {t("刷新状态")}
+              Refresh Status
             </button>
           </div>
         }
       />
 
       <SurfaceCard
-        title={t("服务总览")}
-        description={t("先确认健康、Agent 状态和能力装载，再下钻到具体链路。")}
+        title="Service Overview"
+        description="Confirm health, agent status, and loaded capabilities first, then drill into specific pipelines."
         className="mb-4"
       >
         <div className="stat-row" data-no-auto-translate>
           <StatCard
-            label={t("API 健康")}
-            value={overview.health === "ok" ? t("正常") : overview.health}
+            label="API Health"
+            value={overview.health === "ok" ? "Healthy" : overview.health}
             icon={
               overview.health === "ok" ? (
                 <CheckCircle2 size={20} />
@@ -308,13 +306,13 @@ export default function StatusPage() {
             variant="brand"
           />
           <StatCard
-            label={t("运行状态")}
+            label="Runtime"
             value={
               overview.running === null
-                ? t("未知")
+                ? "Unknown"
                 : overview.running
-                ? t("运行中")
-                : t("已停止")
+                ? "Running"
+                : "Stopped"
             }
             icon={<Activity size={20} />}
             variant={
@@ -326,14 +324,14 @@ export default function StatusPage() {
             }
           />
           <StatCard
-            label={t("可用工具")}
-            value={overview.toolCount ?? t("未知")}
+            label="Available Tools"
+            value={overview.toolCount ?? "Unknown"}
             icon={<Wrench size={20} />}
             variant={overview.toolCount === null ? "warning" : "info"}
           />
           <StatCard
-            label={t("激活技能")}
-            value={overview.activeSkills ?? t("未知")}
+            label="Active Skills"
+            value={overview.activeSkills ?? "Unknown"}
             icon={<Puzzle size={20} />}
             variant={overview.activeSkills === null ? "info" : "warning"}
           />
@@ -341,10 +339,10 @@ export default function StatusPage() {
             label="Heartbeat"
             value={
               overview.heartbeatEnabled === null
-                ? t("未知")
+                ? "Unknown"
                 : overview.heartbeatEnabled
-                ? t("启用")
-                : t("关闭")
+                ? "Enabled"
+                : "Off"
             }
             icon={<Heart size={20} />}
             variant={
@@ -361,21 +359,19 @@ export default function StatusPage() {
       {control && (
         <>
           <SurfaceCard
-            title={t("运行时与模型")}
-            description={t(
-              "这里反映 Agent 实例规模、模型请求量和回退链是否在工作。",
-            )}
+            title="Runtime & Models"
+            description="This reflects agent instance scale, model request volume, and whether the fallback chain is working."
             className="mb-4"
           >
             <div className="stat-row">
               <StatCard
-                label={t("运行模式")}
+                label="Run Mode"
                 value={control.mode || "-"}
                 icon={<Zap size={20} />}
                 variant="brand"
               />
               <StatCard
-                label={t("运行时长")}
+                label="Uptime"
                 value={
                   control.uptime_seconds
                     ? `${Math.round(control.uptime_seconds)}s`
@@ -385,7 +381,7 @@ export default function StatusPage() {
                 variant="info"
               />
               <StatCard
-                label={t("定时任务")}
+                label="Cron Jobs"
                 value={
                   Array.isArray(control.cron_jobs)
                     ? control.cron_jobs.length
@@ -395,7 +391,7 @@ export default function StatusPage() {
                 variant="warning"
               />
               <StatCard
-                label={t("Agent 实例")}
+                label="Agent Instances"
                 value={
                   Array.isArray(control?.runtime?.runner?.agents)
                     ? control.runtime.runner.agents.length
@@ -405,13 +401,13 @@ export default function StatusPage() {
                 variant="info"
               />
               <StatCard
-                label={t("模型请求数")}
+                label="Model Requests"
                 value={control?.runtime?.runner?.usage?.requests ?? 0}
                 icon={<Activity size={20} />}
                 variant="brand"
               />
               <StatCard
-                label={t("回退次数")}
+                label="Fallback Count"
                 value={control?.runtime?.runner?.usage?.fallbacks ?? 0}
                 icon={<RefreshCw size={20} />}
                 variant="warning"
@@ -420,36 +416,36 @@ export default function StatusPage() {
           </SurfaceCard>
 
           <SurfaceCard
-            title={t("渠道与自动化")}
-            description={t("重点关注入口接入量、队列积压和自动化执行结果。")}
+            title="Channels & Automation"
+            description="Focus on ingress coverage, queue backlog, and automation execution results."
           >
             <div className="stat-row">
               <StatCard
-                label={t("注册频道")}
+                label="Registered Channels"
                 value={control?.runtime?.channels?.registered_channels ?? 0}
                 icon={<Workflow size={20} />}
                 variant="brand"
               />
               <StatCard
-                label={t("通道队列消息")}
+                label="Queued Messages"
                 value={control?.runtime?.channels?.queued_messages ?? 0}
                 icon={<MessageSquareMore size={20} />}
                 variant="info"
               />
               <StatCard
-                label={t("处理中会话键")}
+                label="In-Progress Keys"
                 value={control?.runtime?.channels?.in_progress_keys ?? 0}
                 icon={<Activity size={20} />}
                 variant="warning"
               />
               <StatCard
-                label={t("自动化触发成功")}
+                label="Automation Success"
                 value={control?.runtime?.automation?.succeeded ?? 0}
                 icon={<CheckCircle2 size={20} />}
                 variant="success"
               />
               <StatCard
-                label={t("自动化触发失败")}
+                label="Automation Failures"
                 value={control?.runtime?.automation?.failed ?? 0}
                 icon={<AlertTriangle size={20} />}
                 variant="danger"
@@ -460,10 +456,8 @@ export default function StatusPage() {
       )}
 
       <SurfaceCard
-        title={t("运行日志")}
-        description={t(
-          "最近 80 行，适合快速判断热重载、自动化和渠道是否有异常。",
-        )}
+        title="Runtime Logs"
+        description="Last 80 lines, useful for quickly checking hot reload, automation, and channel issues."
         className="terminal-card"
       >
         <pre
@@ -471,7 +465,7 @@ export default function StatusPage() {
           style={{ maxHeight: 320, overflow: "auto" }}
           data-no-auto-translate
         >
-          {logTail || t("暂无日志")}
+          {logTail || "No logs yet"}
         </pre>
       </SurfaceCard>
     </div>

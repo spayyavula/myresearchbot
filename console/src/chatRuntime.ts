@@ -275,7 +275,7 @@ export function startNewConversation() {
 export function stopChatStreaming() {
   clearActiveStream();
   if (!state.chatLoading) return;
-  const finalContent = state.streamContent || "(已停止)";
+  const finalContent = state.streamContent || "(Stopped)";
   finalizeStreamWithContent(finalContent);
 }
 
@@ -354,8 +354,8 @@ export function sendChatMessage(
         case "error": {
           const errText = String(event.content || "unknown error");
           const mergedContent = accContent.trim()
-            ? `${accContent}\n\n[流式中断] ${errText}`
-            : `错误: ${errText}`;
+            ? `${accContent}\n\n[Stream interrupted] ${errText}`
+            : `Error: ${errText}`;
           streamController = null;
           finalizeStreamWithContent(mergedContent);
           break;

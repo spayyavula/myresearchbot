@@ -68,12 +68,12 @@ export default function ChannelsPage() {
       const parsedBindings = JSON.parse(bindingsJson || "[]");
       await updateChannelAccounts(parsedAccounts);
       await updateBindings(Array.isArray(parsedBindings) ? parsedBindings : []);
-      setNotice({ variant: "success", text: "账号与绑定配置已保存" });
+      setNotice({ variant: "success", text: "Accounts and bindings saved" });
       await onLoad();
     } catch (error: any) {
       setNotice({
         variant: "danger",
-        text: error?.message || "保存账号与绑定配置失败",
+        text: error?.message || "Failed to save accounts and bindings",
       });
     } finally {
       setSaving(false);
@@ -91,12 +91,12 @@ export default function ChannelsPage() {
       });
       setInstallPath("");
       setInstallUrl("");
-      setNotice({ variant: "success", text: "自定义频道插件已安装/更新" });
+      setNotice({ variant: "success", text: "Custom channel plugin installed/updated" });
       await onLoad();
     } catch (error: any) {
       setNotice({
         variant: "danger",
-        text: error?.message || "安装自定义频道失败",
+        text: error?.message || "Failed to install custom channel",
       });
     } finally {
       setSaving(false);
@@ -108,18 +108,18 @@ export default function ChannelsPage() {
   }, []);
 
   async function onRemoveCustomChannel(key: string) {
-    if (!window.confirm(`确认删除插件 ${key} 吗？`)) return;
+    if (!window.confirm(`Are you sure you want to delete plugin ${key}?`)) return;
     try {
       await removeCustomChannel(key);
       setNotice({
         variant: "success",
-        text: `已删除插件 ${key}`,
+        text: `Plugin ${key} deleted`,
       });
       await onLoad();
     } catch (error: any) {
       setNotice({
         variant: "danger",
-        text: error?.message || "删除自定义频道失败",
+        text: error?.message || "Failed to delete custom channel",
       });
     }
   }
@@ -157,13 +157,13 @@ export default function ChannelsPage() {
     <div className="panel">
       <PageHeader
         eyebrow="Multi-channel Ingress"
-        title="频道管理"
-        description="把内建频道、自定义插件、账号映射和路由绑定放在同一控制面里管理。"
+        title="Channel Management"
+        description="Manage built-in channels, custom plugins, account mappings, and routing bindings in one control surface."
         meta={
           <div className="page-header-meta-row">
-            <MetricPill label="已注册" value={channels.length} />
-            <MetricPill label="目录总数" value={catalog.length} />
-            <MetricPill label="自定义插件" value={customChannels.length} />
+            <MetricPill label="Registered" value={channels.length} />
+            <MetricPill label="Catalog Entries" value={catalog.length} />
+            <MetricPill label="Custom Plugins" value={customChannels.length} />
           </div>
         }
         actions={
@@ -171,11 +171,11 @@ export default function ChannelsPage() {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜索频道 / 目录 / 插件"
+              placeholder="Search channels / catalog / plugins"
             />
             <button onClick={onLoad}>
               <RefreshCw size={15} />
-              刷新频道
+              Refresh Channels
             </button>
           </div>
         }
@@ -192,12 +192,12 @@ export default function ChannelsPage() {
               <Radio size={20} />
             </IconBadge>
           }
-          title="点击刷新加载频道"
-          description="查看所有已注册的通信频道信息"
+          title="Click Refresh to Load Channels"
+          description="View all registered communication channel information"
           action={
             <button onClick={onLoad}>
               <RefreshCw size={15} />
-              加载
+              Load
             </button>
           }
         />
@@ -205,13 +205,13 @@ export default function ChannelsPage() {
 
       <div className="dashboard-grid">
         <SurfaceCard
-          title="已注册频道"
-          description="运行时真正可用的入口，适合先看状态和类型。"
+          title="Registered Channels"
+          description="These are the actual runtime entry points; start here to inspect status and type."
           className="span-7"
         >
           <div className="card-list animate-list">
             {filteredChannels.length === 0 && (
-              <div className="empty-inline">当前筛选条件下没有匹配频道</div>
+              <div className="empty-inline">No channels match the current filters</div>
             )}
             {filteredChannels.map((item: ChannelItem, idx: number) => (
               <div key={idx} className="data-row">
@@ -221,7 +221,7 @@ export default function ChannelsPage() {
                     {item.name}
                   </div>
                   <div className="data-row-meta">
-                    当前实例已经注册到运行时消息分发链路。
+                    The current instance is registered with the runtime message dispatch pipeline.
                   </div>
                 </div>
                 <div className="data-row-actions">
@@ -233,13 +233,13 @@ export default function ChannelsPage() {
         </SurfaceCard>
 
         <SurfaceCard
-          title="频道目录"
-          description="内建与外部插件的统一目录，方便确认装载来源。"
+          title="Channel Catalog"
+          description="A unified catalog for built-in and external plugins, useful for verifying load sources."
           className="span-5"
         >
           <div className="card-list animate-list">
             {filteredCatalog.length === 0 && (
-              <div className="empty-inline">当前筛选条件下没有匹配目录项</div>
+              <div className="empty-inline">No catalog entries match the current filters</div>
             )}
             {filteredCatalog.map((item: any) => (
               <div key={String(item.key)} className="data-row compact">
@@ -260,8 +260,8 @@ export default function ChannelsPage() {
         </SurfaceCard>
 
         <SurfaceCard
-          title="安装自定义频道"
-          description="可从本地路径或远程 URL 安装/更新，适合接 webhook、企业 IM 或自定义消息入口。"
+          title="Install Custom Channel"
+          description="Install or update from a local path or remote URL, suitable for webhooks, enterprise IM, or custom message ingress."
           className="span-5"
         >
           <div className="form-stack">
@@ -285,7 +285,7 @@ export default function ChannelsPage() {
               disabled={saving || !installKey.trim()}
             >
               <Plug size={15} />
-              安装/更新插件
+              Install / Update Plugin
             </button>
           </div>
 
@@ -293,8 +293,8 @@ export default function ChannelsPage() {
             {filteredCustom.length === 0 && (
               <div className="empty-inline">
                 {customChannels.length === 0
-                  ? "暂无自定义插件"
-                  : "当前筛选条件下没有匹配插件"}
+                  ? "No custom plugins"
+                  : "No plugins match the current filters"}
               </div>
             )}
             {filteredCustom.map((item: any) => (
@@ -309,7 +309,7 @@ export default function ChannelsPage() {
                     onClick={() => void onRemoveCustomChannel(String(item.key))}
                   >
                     <Trash2 size={14} />
-                    删除
+                    Delete
                   </button>
                 </div>
               </div>
@@ -318,13 +318,13 @@ export default function ChannelsPage() {
         </SurfaceCard>
 
         <SurfaceCard
-          title="账号与绑定配置"
-          description="账号实例和 bindings 直接影响消息路由，保存后会热重载到运行时。"
+          title="Accounts & Bindings"
+          description="Account instances and bindings directly affect message routing and hot-reload into runtime after saving."
           className="span-7"
           actions={
             <button onClick={onSaveAccountsAndBindings} disabled={saving}>
               <Save size={15} />
-              保存并热重载
+              Save & Hot Reload
             </button>
           }
         >

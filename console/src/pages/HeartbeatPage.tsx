@@ -35,21 +35,21 @@ export default function HeartbeatPage() {
     <div className="panel">
       <PageHeader
         eyebrow="Liveness Check"
-        title="心跳检测"
-        description="查看心跳任务的当前配置与运行状态，确认系统是否会按周期自动唤醒。"
+        title="Heartbeat"
+        description="View the current configuration and runtime status of the heartbeat task to confirm whether the system will auto-wake on schedule."
         meta={
           <div className="page-header-meta-row">
             <MetricPill
-              label="启用"
+              label="Enabled"
               value={heartbeatEnabledLabel(heartbeat, loaded)}
             />
-            <MetricPill label="频率" value={heartbeat?.every || "-"} />
+            <MetricPill label="Frequency" value={heartbeat?.every || "-"} />
           </div>
         }
         actions={
           <button onClick={onLoad}>
             <RefreshCw size={15} />
-            刷新心跳
+            Refresh Heartbeat
           </button>
         }
       />
@@ -57,12 +57,12 @@ export default function HeartbeatPage() {
       {showEmptyState && (
         <EmptyState
           icon={<Heart size={28} />}
-          title="检测系统心跳"
-          description="点击刷新查看各组件的实时状态"
+          title="Check System Heartbeat"
+          description="Click refresh to view real-time status of all components"
           action={
             <button onClick={onLoad}>
               <RefreshCw size={15} />
-              加载
+              Load
             </button>
           }
         />
@@ -70,8 +70,8 @@ export default function HeartbeatPage() {
 
       {heartbeat && (
         <SurfaceCard
-          title="Heartbeat 配置"
-          description="当前返回的是运行时心跳配置的原始结构，适合排查调度目标与参数。"
+          title="Heartbeat Config"
+          description="The raw runtime heartbeat configuration structure is returned here, useful for diagnosing schedule targets and parameters."
         >
           <pre className="pre">{JSON.stringify(heartbeat, null, 2)}</pre>
         </SurfaceCard>

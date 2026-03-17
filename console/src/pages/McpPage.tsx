@@ -59,8 +59,8 @@ export default function McpPage() {
   return (
     <div className="panel">
       <PageHeader
-        title="MCP 客户端"
-        description="管理 Model Context Protocol 客户端连接"
+        title="MCP Clients"
+        description="Manage Model Context Protocol client connections"
         actions={
           <div className="row">
             <button
@@ -68,11 +68,11 @@ export default function McpPage() {
               onClick={() => setShowAdd(!showAdd)}
             >
               <Plus size={15} />
-              新增客户端
+              Add Client
             </button>
             <button onClick={onLoad}>
               <RefreshCw size={15} />
-              刷新
+              Refresh
             </button>
           </div>
         }
@@ -91,7 +91,7 @@ export default function McpPage() {
               size={14}
               style={{ marginRight: 6, verticalAlign: "middle" }}
             />
-            添加新客户端
+            Add New Client
           </h3>
           <div className="row wrap" style={{ gap: 10 }}>
             <input
@@ -107,7 +107,7 @@ export default function McpPage() {
               onChange={(e: ChangeEvent<HTMLInputElement>) =>
                 setNewName(e.target.value)
               }
-              placeholder="显示名称"
+              placeholder="Display Name"
               style={{ flex: "1 1 180px" }}
             />
             <input
@@ -115,12 +115,12 @@ export default function McpPage() {
               onChange={(e: ChangeEvent<HTMLInputElement>) =>
                 setNewCommand(e.target.value)
               }
-              placeholder="命令 (e.g. npx)"
+              placeholder="Command (e.g. npx)"
               style={{ flex: "1 1 150px" }}
             />
             <button onClick={onCreate}>
               <Plus size={15} />
-              创建
+              Create
             </button>
           </div>
         </div>
@@ -129,12 +129,12 @@ export default function McpPage() {
       {!loaded && clients.length === 0 && (
         <EmptyState
           icon={<Cable size={28} />}
-          title="加载 MCP 客户端"
-          description="管理 Agent 的外部工具和服务连接"
+          title="Load MCP Clients"
+          description="Manage external tool and service connections for the Agent"
           action={
             <button onClick={onLoad}>
               <RefreshCw size={15} />
-              加载
+              Load
             </button>
           }
         />
@@ -151,7 +151,7 @@ export default function McpPage() {
                 />
                 {item.name || item.key}
                 <Badge variant={item.enabled ? "success" : "neutral"}>
-                  {item.enabled ? "已启用" : "已禁用"}
+                  {item.enabled ? "Enabled" : "Disabled"}
                 </Badge>
               </div>
               <div className="data-row-meta">
@@ -174,7 +174,7 @@ export default function McpPage() {
               <button
                 className="btn-sm danger btn-icon"
                 onClick={() => onDelete(item.key)}
-                data-tooltip="删除"
+                data-tooltip="Delete"
               >
                 <Trash2 size={14} />
               </button>

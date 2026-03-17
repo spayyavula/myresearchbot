@@ -25,7 +25,7 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { useSearchParams } from "react-router-dom";
 import { getSessionDetail, getSessions } from "../api";
-import { useI18n } from "../i18n";
+
 import type { ChatMessage, SessionItem, ToolCallInfo } from "../types";
 import { preprocessMarkdown } from "../utils/markdown";
 import { MetricPill, PageHeader } from "../components/ui";
@@ -53,7 +53,7 @@ function formatTs(ts?: number): string {
 }
 
 export default function ChatPage() {
-  const { t } = useI18n();
+
   const [searchParams, setSearchParams] = useSearchParams();
   const chatState = useSyncExternalStore(
     subscribeChatRuntime,
@@ -252,16 +252,16 @@ export default function ChatPage() {
   return (
     <div className="panel chat-page-shell">
       <PageHeader
-        title={t("AI 对话")}
+        title="AI Chat"
         meta={
           <div className="page-header-meta-row">
-            <MetricPill label={t("历史会话")} value={sessions.length} />
+            <MetricPill label="History" value={sessions.length} />
             <MetricPill
-              label={t("当前模式")}
-              value={chatLoading ? t("推理中") : t("可交互")}
+              label="Mode"
+              value={chatLoading ? "Reasoning" : "Interactive"}
             />
             <MetricPill
-              label={t("最近更新")}
+              label="Last Updated"
               value={latestSession ? formatTs(latestSession.updated_at) : "-"}
             />
           </div>
@@ -271,7 +271,7 @@ export default function ChatPage() {
       <div className="chat-layout">
         <aside className="chat-history-panel">
           <div className="chat-history-summary">
-            <h3>{t("研究线程")}</h3>
+            <h3>Research Threads</h3>
           </div>
 
           <div className="chat-history-header">
@@ -280,7 +280,7 @@ export default function ChatPage() {
               onClick={onNewConversation}
             >
               <PlusCircle size={14} />
-              {t("新对话")}
+              New Chat
             </button>
             <button
               className="btn-ghost btn-sm"
@@ -291,13 +291,13 @@ export default function ChatPage() {
                 size={14}
                 className={sessionsLoading ? "spin-icon" : undefined}
               />
-              {t("刷新")}
+              Refresh
             </button>
           </div>
 
           <div className="chat-history-list">
             {sessions.length === 0 && (
-              <div className="chat-history-empty">{t("暂无历史会话")}</div>
+              <div className="chat-history-empty">No Chat History</div>
             )}
             {sessions.map((session) => (
               <button
@@ -317,7 +317,7 @@ export default function ChatPage() {
                 </div>
                 <div className="chat-history-meta">
                   {formatTs(session.updated_at)} ·{" "}
-                  {t("{count} 条", { count: session.message_count ?? 0 })}
+                  {`${session.message_count ?? 0} messages`}
                 </div>
               </button>
             ))}
@@ -327,15 +327,15 @@ export default function ChatPage() {
         <div className="chat-container">
           <div className="chat-toolbar">
             <div className="chat-toolbar-session">
-              {t("当前会话: ")}
-              {sessionId || t("未创建")}
+              {"Current Session: "}
+              {sessionId || "Not Created"}
             </div>
             <button
               className="btn-secondary btn-sm"
               onClick={onNewConversation}
             >
               <PlusCircle size={14} />
-              {t("新对话")}
+              New Chat
             </button>
           </div>
 
@@ -345,22 +345,23 @@ export default function ChatPage() {
                 <div className="chat-empty-icon">
                   <MessageSquare size={28} />
                 </div>
-                <h3>{t("开始一段研究对话")}</h3>
+                <h3>Start a Research Conversation</h3>
+                <p>Ask Scholar anything about your research — literature, experiments, analysis.</p>
                 <div className="chat-suggestion-row">
                   <button
                     className="btn-secondary btn-sm"
                     onClick={() =>
                       usePrompt(
-                        "帮我梳理多智能体科研助手近两年的产品趋势和差异",
+                        "Summarize product trends and differences in multi-agent research assistants over the past two years",
                       )
                     }
                   >
-                    {t("趋势梳理")}
+                    Trend Scan
                   </button>
                   <button
                     className="btn-secondary btn-sm"
                     onClick={() =>
-                      usePrompt("给我做一个关于 RAG 论文的 related work 提纲")
+                      usePrompt("Give me a related work outline for a paper on RAG")
                     }
                   >
                     Related Work
@@ -368,10 +369,10 @@ export default function ChatPage() {
                   <button
                     className="btn-secondary btn-sm"
                     onClick={() =>
-                      usePrompt("基于这篇论文，给出可复现实验计划和指标表")
+                      usePrompt("Based on this paper, provide a reproducible experiment plan and metrics table")
                     }
                   >
-                    {t("实验计划")}
+                    Experiment Plan
                   </button>
                 </div>
               </div>
@@ -380,7 +381,7 @@ export default function ChatPage() {
             {messages.map((msg, idx) => (
               <div key={idx} className={`msg ${msg.role}`}>
                 <div className="msg-avatar">
-                  {msg.role === "user" ? "你" : "S"}
+                  {msg.role === "user" ? "You" : "S"}
                 </div>
                 <div className="msg-bubble">
                   <div className="msg-role-label">
@@ -395,7 +396,7 @@ export default function ChatPage() {
 
             {chatLoading && (
               <div className="msg assistant">
-                <div className="msg-avatar">S</div>
+                  <div className="msg-avatar">S</div>
                 <div className="msg-bubble">
                   <div className="msg-role-label">Scholar</div>
                   {streamThinking && (
@@ -443,7 +444,7 @@ export default function ChatPage() {
                 onChange={(e: ChangeEvent<HTMLInputElement>) =>
                   setChatInput(e.target.value)
                 }
-                placeholder="例如：帮我总结 Diffusion Models 近两年趋势，并给出可引用的研究脉络..."
+                placeholder="e.g. Summarize Diffusion Models trends from the past two years with citable research threads..."
                 onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => {
                   if (e.key === "Enter" && canSend) onSendChat();
                 }}
@@ -451,12 +452,12 @@ export default function ChatPage() {
               {chatLoading ? (
                 <button onClick={handleStop} className="btn-stop">
                   <Square size={14} />
-                  {t("停止")}
+                  Stop
                 </button>
               ) : (
                 <button onClick={onSendChat} disabled={!canSend}>
                   <Send size={16} />
-                  {t("发送")}
+                  Send
                 </button>
               )}
             </div>
@@ -490,7 +491,7 @@ function ThinkingBlock({
     <div className="thinking-block">
       <div className="thinking-header" onClick={() => setExpanded((v) => !v)}>
         <BrainCircuit size={14} />
-        <span>{streaming ? "正在思考..." : "思考过程"}</span>
+        <span>{streaming ? "Thinking..." : "Reasoning"}</span>
         {streaming && <Loader2 size={12} className="spinner" />}
         {expanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
       </div>

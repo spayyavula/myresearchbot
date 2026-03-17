@@ -268,7 +268,7 @@ export default function CronJobsPage() {
       await toggleCronJob(jobId, enabled);
       setNotice({
         variant: "success",
-        text: enabled ? "定时任务已启用" : "定时任务已暂停",
+        text: enabled ? "Cron job enabled" : "Cron job paused",
       });
       await onLoad();
     } finally {
@@ -280,7 +280,7 @@ export default function CronJobsPage() {
     setRunningJobId(jobId);
     try {
       await runCronJobNow(jobId);
-      setNotice({ variant: "info", text: "已触发立即执行，正在等待任务完成" });
+      setNotice({ variant: "info", text: "Triggered immediate execution, waiting for completion" });
 
       for (let attempt = 0; attempt < 180; attempt += 1) {
         await new Promise((resolve) => window.setTimeout(resolve, 1000));
@@ -294,10 +294,10 @@ export default function CronJobsPage() {
         if (state.last_status === "error") {
           setNotice({
             variant: "danger",
-            text: state.last_error || "定时任务执行失败",
+            text: state.last_error || "Cron job execution failed",
           });
         } else {
-          setNotice({ variant: "success", text: "定时任务执行完成" });
+          setNotice({ variant: "success", text: "Cron job execution completed" });
         }
         await onLoad();
         return;
@@ -305,7 +305,7 @@ export default function CronJobsPage() {
 
       setNotice({
         variant: "warning",
-        text: "任务仍在执行或排队中，可稍后刷新查看状态",
+        text: "Task is still running or queued, refresh later to check status",
       });
       await onLoad();
     } finally {
@@ -323,8 +323,8 @@ export default function CronJobsPage() {
         variant: "warning",
         text:
           result.cancelled > 0
-            ? `已停止 ${result.cancelled} 个运行中的任务实例`
-            : "当前没有可停止的运行实例",
+            ? `Stopped ${result.cancelled} running task instances`
+            : "No running instances to stop",
       });
       await onLoad();
     } finally {
@@ -334,13 +334,13 @@ export default function CronJobsPage() {
 
   async function onDelete(job: CronJobItem) {
     if (
-      !window.confirm(t("确认删除定时任务「{name}」吗？", { name: job.name }))
+      !window.confirm(t('Confirm delete cron job "{name}"?', { name: job.name }))
     )
       return;
     setDeletingJobId(job.id);
     try {
       await deleteCronJob(job.id);
-      setNotice({ variant: "success", text: `已删除任务 ${job.name}` });
+      setNotice({ variant: "success", text: `Deleted job ${job.name}` });
       if (editingJob?.id === job.id) {
         setEditingJob(null);
         setForm(null);
@@ -376,11 +376,11 @@ export default function CronJobsPage() {
   async function onSave() {
     if (!form) return;
     if (!form.name.trim()) {
-      setNotice({ variant: "danger", text: t("任务名称不能为空") });
+      setNotice({ variant: "danger", text: t("Job name cannot be empty") });
       return;
     }
     if (!form.cron.trim()) {
-      setNotice({ variant: "danger", text: t("Cron 表达式不能为空") });
+      setNotice({ variant: "danger", text: t("Cron expression cannot be empty") });
       return;
     }
     if (!form.content.trim()) {
@@ -388,8 +388,8 @@ export default function CronJobsPage() {
         variant: "danger",
         text:
           form.task_type === "text"
-            ? t("文本内容不能为空")
-            : t("Agent 提示词不能为空"),
+            ? t("Text content cannot be empty")
+            : t("Agent prompt cannot be empty"),
       });
       return;
     }
@@ -404,7 +404,7 @@ export default function CronJobsPage() {
       }
       setNotice({
         variant: "success",
-        text: editingJob ? "定时任务已更新" : "定时任务已创建",
+        text: editingJob ? "Cron job updated" : "Cron job created",
       });
       closeModal();
       await onLoad();
@@ -435,22 +435,22 @@ export default function CronJobsPage() {
 
   function getJobRuntimeLabel(jobId: string): string {
     const state = jobStates[jobId];
-    if (!state) return "未知";
-    if (Number(state.running_count ?? 0) > 0) return "执行中";
-    if (Number(state.pending_runs ?? 0) > 0) return "排队中";
+    if (!state) return "Unknown";
+    if (Number(state.running_count ?? 0) > 0) return "Running";
+    if (Number(state.pending_runs ?? 0) > 0) return "Queued";
     switch (state.last_status) {
       case "success":
-        return "最近成功";
+        return "Last Succeeded";
       case "error":
-        return "最近失败";
+        return "Last Failed";
       case "skipped":
-        return "已停止";
+        return "Stopped";
       case "running":
-        return "执行中";
+        return "Running";
       case "queued":
-        return "排队中";
+        return "Queued";
       default:
-        return "空闲";
+        return "Idle";
     }
   }
 
@@ -458,19 +458,19 @@ export default function CronJobsPage() {
     <div className="panel">
       <PageHeader
         eyebrow="Automation Scheduler"
-        title="定时任务"
-        description="管理周期性执行的自动化任务，覆盖编辑、删除、立即执行、通道设置和运行时限制。"
+        title="Cron Jobs"
+        description="Manage periodically executed automation tasks, covering editing, deletion, immediate execution, channel settings, and runtime limits."
         meta={
           <div className="page-header-meta-row">
-            <MetricPill label="任务数" value={jobs.length} />
-            <MetricPill label="启用中" value={enabledJobCount} />
-            <MetricPill label="可用通道" value={channelOptions.length} />
+            <MetricPill label="Jobs" value={jobs.length} />
+            <MetricPill label="Enabled" value={enabledJobCount} />
+            <MetricPill label="Channels" value={channelOptions.length} />
           </div>
         }
         actions={
           <div className="filter-toolbar">
             <div className="filter-field filter-field-compact">
-              <span className="filter-field-label">状态</span>
+              <span className="filter-field-label">Status</span>
               <select
                 value={statusFilter}
                 onChange={(e) =>
@@ -479,27 +479,27 @@ export default function CronJobsPage() {
                   )
                 }
               >
-                <option value="all">全部状态</option>
-                <option value="enabled">已启用</option>
-                <option value="paused">已暂停</option>
+                <option value="all">All</option>
+                <option value="enabled">Enabled</option>
+                <option value="paused">Paused</option>
               </select>
             </div>
             <div className="filter-field filter-field-grow">
-              <span className="filter-field-label">搜索</span>
+              <span className="filter-field-label">Search</span>
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="搜索任务 / cron / 通道 / 目标"
+                placeholder="Search job / cron / channel / target"
               />
             </div>
             <div className="filter-toolbar-actions">
               <button className="btn-secondary" onClick={onCreate}>
                 <Plus size={15} />
-                新建任务
+                New Job
               </button>
               <button onClick={onLoad}>
                 <RefreshCw size={15} />
-                刷新任务
+                Refresh Jobs
               </button>
             </div>
           </div>
@@ -517,12 +517,12 @@ export default function CronJobsPage() {
               <Timer size={20} />
             </IconBadge>
           }
-          title="加载定时任务"
-          description="查看和控制所有自动化定时任务"
+          title="Load Cron Jobs"
+          description="View and control all automated cron jobs"
           action={
             <button onClick={onLoad}>
               <RefreshCw size={15} />
-              加载
+              Load
             </button>
           }
         />
@@ -535,12 +535,12 @@ export default function CronJobsPage() {
               <Timer size={20} />
             </IconBadge>
           }
-          title="暂无定时任务"
-          description="你可以新建一个定时任务，或在聊天里让 Agent 帮你创建"
+          title="No Cron Jobs"
+          description="You can create a new cron job, or ask the Agent to create one in chat"
           action={
             <button onClick={onCreate}>
               <Plus size={15} />
-              新建任务
+              New Job
             </button>
           }
         />
@@ -548,12 +548,12 @@ export default function CronJobsPage() {
 
       {jobs.length > 0 && (
         <SurfaceCard
-          title="任务列表"
-          description="建议把高价值、可重复的研究流程沉淀为定时任务，并明确通道和目标会话。"
+          title="Job List"
+          description="Consider turning high-value, repeatable research workflows into cron jobs with explicit channels and target sessions."
         >
           <div className="card-list animate-list">
             {filteredJobs.length === 0 && (
-              <div className="empty-inline">当前筛选条件下没有匹配任务</div>
+              <div className="empty-inline">No matching jobs for current filter</div>
             )}
             {filteredJobs.map((job) => (
               <div key={job.id || job.name} className="data-row">
@@ -571,25 +571,25 @@ export default function CronJobsPage() {
                       timezone: job.timezone,
                     })}
                     <span style={{ margin: "0 6px" }}>·</span>
-                    {t("类型: {taskType}", { taskType: job.task_type })}
+                    {t("Type: {taskType}", { taskType: job.task_type })}
                     <span style={{ margin: "0 6px" }}>·</span>
-                    {t("通道")}:{" "}
+                    {t("Channel")}:{" "}
                     <span className="inline-row">
                       <ChannelGlyph channel={job.channel || "console"} />
                       {job.channel || "console"}
                     </span>
                     <span style={{ margin: "0 6px" }}>·</span>
-                    {t("目标: {user}/{session}", {
+                    {t("Target: {user}/{session}", {
                       user: job.target_user_id || "main",
                       session: job.target_session_id || "main",
                     })}
                     <span style={{ margin: "0 6px" }}>·</span>
-                    {t("模式: {mode}", { mode: job.mode })}
+                    {t("Mode: {mode}", { mode: job.mode })}
                     <span style={{ margin: "0 6px" }}>·</span>
                     {job.enabled ? (
-                      <Badge variant="success">{t("已启用")}</Badge>
+                      <Badge variant="success">{t("Enabled")}</Badge>
                     ) : (
-                      <Badge variant="neutral">{t("已暂停")}</Badge>
+                      <Badge variant="neutral">{t("Paused")}</Badge>
                     )}
                     <span style={{ margin: "0 6px" }}>·</span>
                     <Badge
@@ -613,8 +613,8 @@ export default function CronJobsPage() {
                   >
                     <Play size={14} />
                     {runningJobId === job.id && isJobActive(job.id)
-                      ? "处理中..."
-                      : "马上运行"}
+                      ? "Processing..."
+                      : "Run Now"}
                   </button>
                   <button
                     className="btn-sm btn-secondary"
@@ -622,14 +622,14 @@ export default function CronJobsPage() {
                     disabled={runningJobId === job.id || !isJobActive(job.id)}
                   >
                     <Square size={14} />
-                    停止
+                    Stop
                   </button>
                   <button
                     className="btn-sm btn-secondary"
                     onClick={() => onEdit(job)}
                   >
                     <Pencil size={14} />
-                    编辑
+                    Edit
                   </button>
                   <button
                     className="btn-sm danger"
@@ -637,7 +637,7 @@ export default function CronJobsPage() {
                     disabled={deletingJobId === job.id}
                   >
                     <Trash2 size={14} />
-                    {deletingJobId === job.id ? "删除中..." : "删除"}
+                    {deletingJobId === job.id ? "Deleting..." : "Delete"}
                   </button>
                   <Toggle
                     checked={job.enabled}
@@ -653,21 +653,21 @@ export default function CronJobsPage() {
 
       {form && (
         <DetailModal
-          title={editingJob ? "编辑定时任务" : "新建定时任务"}
+          title={editingJob ? "Edit Cron Job" : "New Cron Job"}
           onClose={closeModal}
         >
           <div className="cron-form-grid">
             <label className="cron-form-field cron-form-span-2">
-              <span>任务名称</span>
+              <span>Job Name</span>
               <input
                 value={form.name}
                 onChange={(e) => updateFormField("name", e.target.value)}
-                placeholder="例如：每日 arXiv 加密流量分类论文总结"
+                placeholder="e.g.: Daily arXiv encrypted traffic classification paper summary"
               />
             </label>
 
             <label className="cron-form-field">
-              <span>Cron 表达式</span>
+              <span>Cron Expression</span>
               <input
                 value={form.cron}
                 onChange={(e) => updateFormField("cron", e.target.value)}
@@ -676,7 +676,7 @@ export default function CronJobsPage() {
             </label>
 
             <label className="cron-form-field">
-              <span>时区</span>
+              <span>Timezone</span>
               <input
                 value={form.timezone}
                 onChange={(e) => updateFormField("timezone", e.target.value)}
@@ -685,7 +685,7 @@ export default function CronJobsPage() {
             </label>
 
             <label className="cron-form-field">
-              <span>任务类型</span>
+              <span>Task Type</span>
               <select
                 value={form.task_type}
                 onChange={(e) =>
@@ -698,7 +698,7 @@ export default function CronJobsPage() {
             </label>
 
             <label className="cron-form-field">
-              <span>通道 (默认 console)</span>
+              <span>Channel (default: console)</span>
               <input
                 list="cron-channel-options"
                 value={form.channel}
@@ -713,7 +713,7 @@ export default function CronJobsPage() {
             </datalist>
 
             <label className="cron-form-field">
-              <span>目标 User ID</span>
+              <span>Target User ID</span>
               <input
                 value={form.target_user_id}
                 onChange={(e) =>
@@ -724,7 +724,7 @@ export default function CronJobsPage() {
             </label>
 
             <label className="cron-form-field">
-              <span>目标 Session ID</span>
+              <span>Target Session ID</span>
               <input
                 value={form.target_session_id}
                 onChange={(e) =>
@@ -735,7 +735,7 @@ export default function CronJobsPage() {
             </label>
 
             <label className="cron-form-field">
-              <span>发送模式</span>
+              <span>Send Mode</span>
               <select
                 value={form.mode}
                 onChange={(e) =>
@@ -748,20 +748,20 @@ export default function CronJobsPage() {
             </label>
 
             <label className="cron-form-field">
-              <span>启用状态</span>
+              <span>Enabled State</span>
               <select
                 value={form.enabled ? "enabled" : "paused"}
                 onChange={(e) =>
                   updateFormField("enabled", e.target.value === "enabled")
                 }
               >
-                <option value="enabled">启用</option>
-                <option value="paused">暂停</option>
+                <option value="enabled">Enabled</option>
+                <option value="paused">Paused</option>
               </select>
             </label>
 
             <label className="cron-form-field">
-              <span>并发上限</span>
+              <span>Max Concurrency</span>
               <input
                 type="number"
                 min={1}
@@ -776,7 +776,7 @@ export default function CronJobsPage() {
             </label>
 
             <label className="cron-form-field">
-              <span>超时秒数</span>
+              <span>Timeout (seconds)</span>
               <input
                 type="number"
                 min={1}
@@ -791,7 +791,7 @@ export default function CronJobsPage() {
             </label>
 
             <label className="cron-form-field">
-              <span>错过触发宽限秒数</span>
+              <span>Misfire Grace (seconds)</span>
               <input
                 type="number"
                 min={0}
@@ -807,7 +807,7 @@ export default function CronJobsPage() {
 
             <label className="cron-form-field cron-form-span-2">
               <span>
-                {form.task_type === "text" ? "文本内容" : "Agent 提示词"}
+                {form.task_type === "text" ? "Text Content" : "Agent Prompt"}
               </span>
               <textarea
                 rows={5}
@@ -815,8 +815,8 @@ export default function CronJobsPage() {
                 onChange={(e) => updateFormField("content", e.target.value)}
                 placeholder={
                   form.task_type === "text"
-                    ? "输入要发送的文本内容"
-                    : "例如：请搜索今天 arXiv 的加密流量分类论文并总结"
+                    ? "Enter the text content to send"
+                    : "e.g.: Search today's arXiv for encrypted traffic classification papers and summarize"
                 }
               />
             </label>
@@ -829,11 +829,11 @@ export default function CronJobsPage() {
               disabled={saving}
             >
               <X size={14} />
-              取消
+              Cancel
             </button>
             <button onClick={onSave} disabled={saving}>
               <Save size={14} />
-              {saving ? "保存中..." : "保存"}
+              {saving ? "Saving..." : "Save"}
             </button>
           </div>
         </DetailModal>

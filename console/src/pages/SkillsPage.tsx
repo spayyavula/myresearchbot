@@ -45,7 +45,7 @@ export default function SkillsPage() {
   async function onToggle(skillName: string, isActive: boolean) {
     const action = isActive ? disableSkill : enableSkill;
     await action(skillName);
-    setNotice(`已${isActive ? "禁用" : "启用"}技能 ${skillName}`);
+    setNotice(`Skill ${skillName} ${isActive ? "disabled" : "enabled"}`);
     await onLoad();
   }
 
@@ -65,12 +65,12 @@ export default function SkillsPage() {
     <div className="panel">
       <PageHeader
         eyebrow="Capability Switches"
-        title="技能管理"
-        description="启用或禁用 Agent 技能，同时影响聊天和 `task_type=agent` 的定时任务。"
+        title="Skill Management"
+        description="Enable or disable Agent skills. This affects both chat and cron tasks with task_type=agent."
         meta={
           <div className="page-header-meta-row">
-            <MetricPill label="技能总数" value={skills.length} />
-            <MetricPill label="已启用" value={active.length} />
+            <MetricPill label="Total Skills" value={skills.length} />
+            <MetricPill label="Enabled" value={active.length} />
           </div>
         }
         actions={
@@ -78,11 +78,11 @@ export default function SkillsPage() {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜索技能名称或描述"
+              placeholder="Search skill name or description"
             />
             <button onClick={onLoad}>
               <RefreshCw size={15} />
-              刷新技能
+              Refresh Skills
             </button>
           </div>
         }
@@ -93,24 +93,24 @@ export default function SkillsPage() {
       {!loaded && skills.length === 0 && (
         <EmptyState
           icon={<Puzzle size={28} />}
-          title="加载技能列表"
-          description="管理 Agent 可用的技能和能力"
+          title="Load Skill List"
+          description="Manage available Agent skills and capabilities"
           action={
             <button onClick={onLoad}>
               <RefreshCw size={15} />
-              加载
+              Load
             </button>
           }
         />
       )}
 
       <SurfaceCard
-        title="技能开关"
-        description="建议只启用你当前需要的能力，避免让 Agent 在低价值技能上分散注意力。"
+        title="Skill Toggles"
+        description="Only enable skills you currently need to keep the Agent focused."
       >
         <div className="card-list animate-list">
           {filteredSkills.length === 0 && (
-            <div className="empty-inline">当前筛选条件下没有匹配技能</div>
+            <div className="empty-inline">No matching skills for current filter</div>
           )}
           {filteredSkills.map((skill: SkillItem, idx: number) => {
             const skillName = getSkillName(skill, idx);
@@ -125,9 +125,9 @@ export default function SkillsPage() {
                     />
                     {skillName}
                     {isActive ? (
-                      <Badge variant="success">已启用</Badge>
+                      <Badge variant="success">Enabled</Badge>
                     ) : (
-                      <Badge variant="neutral">已禁用</Badge>
+                      <Badge variant="neutral">Disabled</Badge>
                     )}
                   </div>
                   {skill.description && (
