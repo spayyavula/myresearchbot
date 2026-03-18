@@ -30,17 +30,15 @@ pytest.ini
 .eslintrc
 .stylelintrc
 
-# Frontend: exclude build artifacts; ship pre-built src/console/dist in image
+# Frontend: exclude build artifacts except console/dist (needed by Dockerfile)
 website
 console/node_modules
-console/dist
 console/.vite
 node_modules
 **/node_modules
-**/dist
-!src/researchclaw/console/dist
-!src/researchclaw/console/dist/**
 **/.vite
+!console/dist
+!console/dist/**
 
 # Example and local config (mount at runtime instead)
 example
