@@ -99,3 +99,5 @@ desktop/dist/
 desktop/__pycache__/
 desktop/installer/ResearchClaw-Setup-*.exe
 *.spec.bak
+.vercel
+.omc/

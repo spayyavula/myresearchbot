@@ -61,18 +61,11 @@ dependencies = [
 
     # ── Data analysis ────────────────────────────────────────────
     "pandas>=2.0",
-    "matplotlib>=3.7",
     "numpy>=1.24",
-    "scipy>=1.11",
     "tabulate>=0.9",
 
     # ── NLP & text processing ────────────────────────────────────
-    "transformers>=4.36",
-    "onnxruntime>=1.16",
     "tiktoken>=0.5",
-
-    # ── Browser automation ───────────────────────────────────────
-    "playwright>=1.40",
 
     # ── CLI & utilities ──────────────────────────────────────────
     "click>=8.1",
@@ -88,6 +81,13 @@ dependencies = [
 latex = [
     "pylatexenc>=2.10",
     "latexcodec>=2.0",
+]
+heavy = [
+    "transformers>=4.36",
+    "onnxruntime>=1.16",
+    "playwright>=1.40",
+    "scipy>=1.11",
+    "matplotlib>=3.7",
 ]
 local = [
     "huggingface-hub>=0.20",
@@ -105,7 +105,7 @@ desktop = [
     "pyinstaller>=6.0",
 ]
 all = [
-    "researchclaw[latex,local]",
+    "researchclaw[latex,local,heavy]",
 ]
 dev = [
     "pre-commit>=3.0",
