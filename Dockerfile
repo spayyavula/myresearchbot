@@ -15,13 +15,12 @@ COPY requirements-vercel.txt /app/requirements.txt
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt
 
-# Copy source
+# Copy source + frontend build (console must be in place before pip install
+# so package-data includes it in the wheel)
 COPY src /app/src
+COPY console/dist /app/src/researchclaw/console
 COPY setup.py pyproject.toml README.md LICENSE /app/
 RUN pip install --no-cache-dir --no-deps .
-
-# Copy frontend build
-COPY console/dist /app/src/researchclaw/console
 
 EXPOSE 8088
 
